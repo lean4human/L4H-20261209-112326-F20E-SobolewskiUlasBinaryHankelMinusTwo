@@ -24,6 +24,30 @@
           "value": "该命题精确确定了 $t=-2$ 时二进制数位和 Hankel 矩阵可逆的所有阶数。原文已给出三元组以外的消失结论和若干非零指标族，完整分类还需要补齐端点情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty digit list has sum zero, so the matrix entry at (0,0) agrees with the paper. The first two centers are two and three. The hypothesis n ≥ 2 excludes the order one, and the witness may use either center if the triples overlap.",
+        "correspondence": {
+          "conclusion": "At every admissible order, the determinant is nonzero exactly when that order belongs to at least one threshold triple.",
+          "correspondence": "Base-two digit positions agree with the exponents of the weights. The entry index is the natural sum i+j. The embedding ℤ → ℂ carries the integer determinant to the paper's and reflects its vanishing. Taking the complement of A₂ exchanges vanishing for nonvanishing and yields the existential disjunction.",
+          "definitions": "The weighted binary sum and zero-based Hankel matrix are defined on p. 3. The threshold n_k = ⌈2^(k+2)/3⌉ precedes equation (9) on p. 17.",
+          "hypotheses": "The order n is an integer at least two and t is fixed at twice the primitive second root of unity, namely −2. Each threshold index k ranges over the nonnegative integers.",
+          "reviewer": "site-review-Q066JCOIP3qcZkdh2V2PwuPreJ7NZrNNRRJuAz8o_JA",
+          "scope": "This proposition is the explicitly stated specialization d = 2 of Conjecture 5.7. The full conjecture quantifies over all orders d ≥ 2 and their primitive roots.",
+          "source_statement": "Sobolewski and Ulas, arXiv:2607.09376v1, §5.1 p. 31, the sentence immediately following Conjecture 5.7, with the explicit formula for A₂ on p. 29."
+        },
+        "dependencies": "The frozen target uses Mathlib's base-two digits and finite matrix determinant. The correspondence uses the source definitions, integral evaluation at −2, and the formula for A₂. The fixed TrureTuring theorem supplies a complete proof.",
+        "domains": "The digit input u and the indices n and k are natural numbers, with n ≥ 2 in the claim. Row and column indices are in Fin n. The Lean values are integers and embed into the paper's complex coefficient field.",
+        "evidence": {
+          "audit_sha256": "eb7c2bb5547481628bba5c438b98ef3ec3f52730c1d06f167596ae89b58990c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c1e417200840c23721430533ab75631269fb371746c825f22a176a45fef5adb"
+        },
+        "nonvacuity": "At n = 2 the determinant equals −1 and k = 0 supplies the center witness. At n = 8 no triple contains the order and Theorem 5.4 proves the determinant vanishes.",
+        "preparer": "site-publication-910b4cf195dcafb11005233b932d420d172b9276",
+        "reviewer": "site-review-Q066JCOIP3qcZkdh2V2PwuPreJ7NZrNNRRJuAz8o_JA",
+        "source_sha256": "eb04c20cb1bf7e55b3cc3b70bf21a845654708f9b2bc644aa0bac1aaef10f745",
+        "target_digest": "660f1ea9cda18ae7c3c62db63accbd056d6db87bb802322cbc2a164cce25b8ec"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "910b4cf195dcafb11005233b932d420d172b9276",
         "sha256": "eb04c20cb1bf7e55b3cc3b70bf21a845654708f9b2bc644aa0bac1aaef10f745"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "660f1ea9cda18ae7c3c62db63accbd056d6db87bb802322cbc2a164cce25b8ec"
     }
   }
