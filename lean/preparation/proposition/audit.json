@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At u = 0 the Lean digit list is empty, so its sum is zero. The paper's all-zero expansion gives the same value, and extra high zero digits contribute zero.",
+      "clause": "weighted-binary-digits",
+      "conclusion": "The integer digit sum has the same value in ℂ as the weighted sum S(u,−2) on p. 3, since the integer embedding preserves the finite sum, products and powers.",
+      "definitions": "Nat.digits 2 u lists the binary digits least significant first. List.mapIdx weights the digit in position j by t^j, and List.sum adds these weighted digits.",
+      "dependencies": "Mathlib's Nat.digits uses little-endian order for base two. The zero-based positions in List.mapIdx agree with the exponents defining S on p. 3.",
+      "hypotheses": "The expansion uses base two with digits 0 or 1 and finitely many nonzero positions. The target calls this definition at the integer t = −2.",
+      "nonvacuity": "Every natural input has an actual finite binary expansion. For u = 2 the only nonzero digit is in position one, so S(2,−2) = −2.",
+      "quantifiers": "Every nonnegative integer input u has binary digits and corresponds to one natural number. The definition uses every listed digit with its own zero-based position j.",
+      "scope_and_credit": "Sobolewski and Ulas define S(u,t) for complex t in §1.1, p. 3. The integer parameter here suffices for the specialization at t = −2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the indices are 0 and 1, giving the matrix with rows (0,1) and (1,−2), of determinant −1. The claim begins at n = 2.",
+      "clause": "hankel-determinant-and-coefficients",
+      "conclusion": "Taking the determinant commutes with the ring embedding ℤ → ℂ. Its injectivity preserves and reflects equality to zero, so the two coefficient rings give the same support.",
+      "definitions": "Each matrix entry is S(i+j,t). The expected natural argument of digitSum uses the ordinary sum of the two natural indices. Matrix.det gives the order-n determinant.",
+      "dependencies": "The construction uses the digit sum from p. 3 and Mathlib's finite matrix determinant. Its finite permutation formula is preserved by the integral embedding.",
+      "hypotheses": "The paper uses complex entries, and the frozen manuscript restricts evaluation to the integer t = −2. Every matrix entry at this parameter is integral.",
+      "nonvacuity": "Each n ≥ 2 gives a finite square matrix over ℤ with all entries defined. The size-two calculation gives a nonzero determinant at an admissible order.",
+      "quantifiers": "For each order n, the row i and column j independently run through Fin n, the index set of integers from zero to n−1.",
+      "scope_and_credit": "The determinant and its zero-based indexing come from Sobolewski and Ulas, §1.1, p. 3. Computing over ℤ is the formal representation at the chosen parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first centers are n₀ = 2 and n₁ = 3. The lower neighbor of n₀ is one and lies outside the domain. Intersections of the first triples are allowed by the existential.",
+      "clause": "ceiling-and-threshold-triples",
+      "conclusion": "The threshold computes the integer n_k in §4.2. The lower neighbor n_k−1 corresponds to n+1 = threshold k, and equality and the upper neighbor use threshold k and (threshold k) + 1 in the disjunction.",
+      "definitions": "Write 2^(k+2) = 3q+r with r equal to 0, 1 or 2. Natural division of 2^(k+2)+2 by three gives q for r = 0 and q+1 for either positive remainder, exactly the ceiling.",
+      "dependencies": "The ceiling definition precedes equation (9) on p. 17. The displayed description of A₂ on p. 29 gives exactly these three positions per k in its complement.",
+      "hypotheses": "The denominator is the fixed positive integer three. For all k ≥ 0 the numerator before rounding is at least four, so n_k ≥ 2.",
+      "nonvacuity": "The thresholds are available at all nonnegative k. At the smallest admissible order n = 2, k = 0 witnesses the middle disjunct and k = 1 witnesses the lower-neighbor disjunct.",
+      "quantifiers": "The threshold is defined for every natural k, including zero. The k in the support equivalence is an existential witness for the order under consideration.",
+      "scope_and_credit": "The center sequence and the three allowed positions come from Sobolewski and Ulas, §4.2 p. 17 and §5.1 pp. 29 and 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order n = 8 falls between the triples centered at six and eleven. Theorem 5.4 gives vanishing there, while the first admissible order n = 2 belongs to a triple.",
+      "clause": "vanishing-outside-triples",
+      "conclusion": "Theorem 5.4 proves that n outside the triples gives H(n,−2) = 0. Contraposition and classical logic give the Lean forward implication with its existential witness.",
+      "definitions": "The right side is membership of n in the union of triples over all k ≥ 0. In the original A₂ notation, it is equivalent to n lying outside A₂ for these positive orders.",
+      "dependencies": "This direction follows from Theorem 5.4 and the formula for A₂ on pp. 28–29. Zero is reflected by the embedding of the integer determinant into ℂ.",
+      "hypotheses": "The implication fixes t = −2 and takes as premise H(n,−2) ≠ 0 at an order n ≥ 2. No bound on n or k is imposed.",
+      "nonvacuity": "The matrix is well defined at every allowed order. At n = 2 its determinant is −1 and k = 0 witnesses the required triple membership.",
+      "quantifiers": "For each natural n with n ≥ 2, the forward implication produces at least one natural k whenever the determinant at −2 is nonzero.",
+      "scope_and_credit": "Sobolewski and Ulas prove this implication through Theorem 5.4 in their paper. The complete biconditional appears as the specialization after Conjecture 5.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 and k = 1 the triples are {1,2,3} and {2,3,4}. The domain keeps the orders 2, 3 and 4, and the fixed proof includes these small cases.",
+      "clause": "nonvanishing-in-triples",
+      "conclusion": "The reverse implication asserts nonvanishing at each admissible position of each triple. Together with the forward implication this is equivalent to the paper's vanishing biconditional.",
+      "definitions": "The parameter −2 is twice the primitive second root −1. By the p. 29 formula for A₂, the three positions in the Lean disjunction express membership in its complement.",
+      "dependencies": "Theorem 4.4 supplies nonvanishing at the centers. Theorem 5.10 at d = 2 gives the left neighbors for k ≥ 2. TrureTuring's fixed result proves the reverse implication for every allowed witness.",
+      "hypotheses": "The only size assumption is n ≥ 2. A witness may put n at the center or either neighbor, including wherever two triples overlap.",
+      "nonvacuity": "At n = 2, the triple centered at n₀ = 2 provides an actual witness and the determinant of the size-two matrix is −1, illustrating the reverse implication.",
+      "quantifiers": "For every admissible n, a witness k ≥ 0 in any of the three disjuncts suffices. The reverse implication covers all k and all three positions.",
+      "scope_and_credit": "Sobolewski and Ulas pose the full specialization immediately after Conjecture 5.7 on p. 31. TrureTuring supplies both directions in BinaryDigitHankel.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c1e417200840c23721430533ab75631269fb371746c825f22a176a45fef5adb",
+  "repository": "lean4human/L4H-20261209-112326-F20E-SobolewskiUlasBinaryHankelMinusTwo",
+  "reviewer_operation": "site-review-Q066JCOIP3qcZkdh2V2PwuPreJ7NZrNNRRJuAz8o_JA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Lean cover the complete d = 2 sentence on p. 31 for all n ≥ 2. The p. 3 definitions identify the same weighted digits and the same Hankel matrix. The integer determinant maps to the complex determinant and the embedding reflects zero. The ceiling on p. 17 is exactly the natural quotient used by Lean. As p. 29 writes A₂ as the complement of the union of all triples, negating the two sides of H(n,−2) = 0 iff n ∈ A₂ yields precisely the stated nonvanishing equivalence. The quantifier n ≥ 2 comes from Conjecture 5.7 and carries into the following specialization. The review includes both directions and all threshold witnesses.",
+  "source_digest": "eb04c20cb1bf7e55b3cc3b70bf21a845654708f9b2bc644aa0bac1aaef10f745",
+  "target_id": "proposition"
+}
